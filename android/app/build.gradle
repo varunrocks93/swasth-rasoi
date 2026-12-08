@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.varunrocks93.swasthrasoi'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.varunrocks93.swasthrasoi'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // Signing key is kept outside the repo. Set SWASTH_KEYSTORE,
+    // SWASTH_STORE_PASS and SWASTH_KEY_PASS to sign a release build.
+    def ks = System.getenv('SWASTH_KEYSTORE')
+    signingConfigs {
+        if (ks) {
+            release {
+                storeFile file(ks)
+                storePassword System.getenv('SWASTH_STORE_PASS')
+                keyAlias 'swasth'
+                keyPassword System.getenv('SWASTH_KEY_PASS')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ks) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

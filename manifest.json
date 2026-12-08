@@ -1,0 +1,10 @@
+{
+  "name": "Swasth Rasoi",
+  "short_name": "Swasth Rasoi",
+  "description": "Healthy cooking and fitness videos from channels you choose, plus a filtered YouTube search. No Shorts, no feed.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f1712",
+  "theme_color": "#1f3a2a",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

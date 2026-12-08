@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Swasth Rasoi</title>
+<meta name="description" content="Swasth Rasoi: healthy cooking and fitness videos from channels you choose, plus a YouTube search filtered to food and fitness. No Shorts, no feed.">
+<meta name="theme-color" content="#1f3a2a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, quiet — a prayer room, not a feed.
+   IDEA: a small shelf of chosen voices; their full channel, nothing else.
+   PICTURE: the channel itself — banner, shelves, the player on top when playing.
+   COLOUR and TYPE: deep indigo + marigold accent; Mukta (Devanagari friendly).
+   LAYOUT: header, channel chips, player, channel head, tabs, grid. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0f1626);--card:light-dark(#ffffff,#172038);--ink:light-dark(#1b1d2a,#eef0f6);--mute:light-dark(#5d6275,#a3a9bd);--line:light-dark(#e6e3da,#28324f);--soft:light-dark(#f1eee6,#1c2643);--acc:#e8890c;--acc-ink:#1b1206}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(3vw,12px)}
+img{display:block;max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 4px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand h1{margin:0;font-size:28px;line-height:1.05;font-weight:800}
+.brand small{display:block;color:var(--mute);font-size:13px}
+.tb{display:flex;gap:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px}
+.chip{flex:none;border-radius:999px;white-space:nowrap;display:flex;align-items:center;gap:8px;padding:0 14px 0 6px}
+.chip img{width:32px;height:32px;border-radius:50%;background:var(--soft)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.notice{background:light-dark(#fff4e3,#2a2414);border-radius:14px;padding:12px 16px;margin:6px 0 14px;font-size:15px}
+.notice b{font-weight:600}
+</style>
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1f3a2a"/><path d="M14 34h36c0 10-8 17-18 17s-18-7-18-17z" fill="#e6a817"/><path d="M33 30c-2-9 4-16 14-17-1 10-6 16-14 17z" fill="#7cc36a"/><path d="M31 30c1-6-3-11-10-12 0 7 4 11 10 12z" fill="#a6d98e"/></svg>
+    <div><h1>Swasth Rasoi <span class="dev" lang="hi">स्वस्थ रसोई</span></h1><small id="greet">Sirf aapke chune hue channels</small></div>
+  </div>
+  <nav class="nav" id="nav" aria-label="Swasth Rasoi menu"><button id="homeBtn" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg><span>Channel</span></button><button id="searchBtn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zM16 16l5 5"/></svg><span>Dhundhein</span></button><button id="laterBtn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>Baad mein</span><i id="laterN"></i></button><button id="histBtn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 7v5l3 2M3.5 12a8.5 8.5 0 1 0 2.5-6M3 4v4h4"/></svg><span>History</span></button><button id="manageBtn" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Channels</span></button><button id="setBtn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Settings</span></button></nav>
+</header>
+<div class="chips" id="chips" role="toolbar" aria-label="Your channels"></div>
+<div class="notice" id="keyNote" hidden><b>Abhi simple mode chal raha hai.</b> Poore channels aur filtered YouTube search ke liye Settings mein apni free YouTube API key daaliye. <button class="pri" id="keyNoteBtn" style="min-height:36px;margin-top:6px">Key daalein</button></div>
+</div>
+
+<style>
+.player{position:sticky;top:0;z-index:5;background:var(--bg);padding-bottom:10px}
+.stage{position:relative;aspect-ratio:16/9;max-height:62vh;margin:0 auto;background:#000;border-radius:16px;overflow:hidden}
+@media(min-width:601px) and (max-width:1023px){.stage{max-height:42vh}}
+@media(min-width:1024px){
+  .player{position:relative;padding-top:4px}
+  .stage{max-height:68vh}
+  .player.mini{position:fixed;right:20px;bottom:20px;left:auto;top:auto;height:auto;width:400px;max-width:none;margin:0;padding:0;z-index:30;background:var(--card);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35);animation:pop .18s ease-out}
+  .player.mini .stage{border-radius:14px 14px 0 0;max-height:none}
+  .player.mini .pbar{padding:6px 10px 8px}
+  .player.mini .pbar h2{font-size:14px;-webkit-line-clamp:1}
+  .player.mini .pbar button{min-height:34px;padding:0 10px;font-size:14px}
+}
+@keyframes pop{from{transform:translateY(12px);opacity:.4}to{transform:none;opacity:1}}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 2px 0}
+.pbar h2{margin:0;font-size:17px;line-height:1.3;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1 1 auto}
+.pbar .tb{display:flex;gap:6px;flex:none}
+.pbar button{flex:none;min-height:38px}
+@media(max-width:600px){.player{margin:0 calc(-1 * max(3vw,12px));padding-bottom:8px;box-shadow:0 6px 14px rgba(0,0,0,.18)}.stage{border-radius:0;max-height:none}.pbar{padding:8px 12px 0;gap:8px}.pbar h2{font-size:15px;-webkit-line-clamp:1}.pbar button{min-height:36px;padding:0 10px;font-size:14px}}
+</style>
+<div id="pSent" aria-hidden="true"></div>
+<div class="wrap player" id="player" hidden>
+  <div class="stage" id="stage"></div>
+  <div class="pbar"><h2 id="pTitle"></h2><div class="tb"><button id="pLater" aria-pressed="false" hidden>Baad mein</button><button id="pClose" aria-label="Player band karein">✕</button></div></div>
+</div>
+
+<style>
+.banner{aspect-ratio:6.2/1;border-radius:16px;background:var(--soft) center/cover no-repeat}
+.chead{display:flex;gap:16px;align-items:center;padding:16px 0 6px}
+.chead img{width:88px;height:88px;border-radius:50%;flex:none;background:var(--soft)}
+.chead h2{margin:0;font-size:30px;line-height:1.05;font-weight:800}
+.chead .meta{color:var(--mute);font-size:14px;margin:4px 0}
+.chead p{margin:0;color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.chead p.open{-webkit-line-clamp:unset}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:8px 0 14px;position:relative}
+.tab{flex:none;border:0;background:none;border-radius:0;border-bottom:3px solid transparent;font-weight:600;color:var(--mute);padding:0 14px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+@media(max-width:600px){.chead img{width:64px;height:64px}.chead h2{font-size:24px}.banner{border-radius:10px}}
+</style>
+<main class="wrap" id="main">
+  <div id="chHead"></div>
+  <div class="tabs" id="tabs" role="tablist" hidden></div>
+  <div id="content"></div>
+</main>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px 14px}
+.grid.sh{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,260px);gap:14px;overflow-x:auto;padding-bottom:8px}
+.row.sh{grid-auto-columns:150px}
+.row{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.row>*{scroll-snap-align:start}
+@media(min-width:861px){.row{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));overflow:visible;gap:20px 16px}.row>:nth-child(n+9){display:none}}
+@media(max-width:600px){.row{grid-auto-columns:78%;margin-right:calc(-1 * max(3vw,12px));padding-right:max(3vw,12px)}}
+.shelf{margin:0 0 26px}
+.shelf h3{margin:0 0 10px;font-size:20px;line-height:1.2}
+.vc{all:unset;cursor:pointer;display:block;border-radius:12px;width:100%;box-sizing:border-box}
+.vcw{position:relative}
+.bm{position:absolute;top:6px;right:6px;width:40px;min-height:40px;padding:0;border:0;border-radius:10px;background:rgba(0,0,0,.62);display:grid;place-items:center}
+.bm svg path{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.bm[aria-pressed=true]{background:var(--acc)}
+.bm[aria-pressed=true] svg path{fill:#1b1206;stroke:#1b1206}
+.done{margin-top:6px;min-height:36px;font-size:14px}
+.prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.35)}
+.prog i{display:block;height:100%;background:#e62117}
+.dgrp{margin:0 0 8px;font-size:18px;font-weight:700}
+.hrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hrow input{min-height:44px;font-size:16px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);flex:1 1 200px;max-width:320px}
+.danger{color:#d64545}
+#pLater[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+#laterN:not(:empty){display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-size:13px;font-weight:600}
+.lhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.lhead h2{margin:0;font-size:30px;line-height:1.05;font-weight:800}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:15px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+button{white-space:nowrap}
+.nav{display:flex;gap:6px}
+.nav button{display:flex;align-items:center;gap:6px;position:relative;padding:0 12px}
+.nav svg path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav button[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#laterN{font-style:normal}
+#laterN:not(:empty){min-width:20px;height:20px;line-height:20px;padding:0 5px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:700;text-align:center}
+@media(max-width:860px){
+  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  .brand h1{font-size:24px}.brand small{display:none}.brand svg{width:32px;height:32px}
+  header.top{padding:10px 0 2px}
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:15;gap:0;background:var(--card);border-top:1px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+  .nav button{flex:1 1 0;flex-direction:column;gap:1px;border:0;background:none;border-radius:12px;min-height:56px;padding:4px 2px;font-size:12px;font-weight:600;color:var(--mute)}
+  .nav button[aria-current=page]{background:none;color:var(--acc);border:0}
+  #laterN:not(:empty){position:absolute;top:2px;left:calc(50% + 6px);height:18px;line-height:18px;min-width:18px;font-size:11px}
+  .notice{font-size:14px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+.vc:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.th{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--soft)}
+.sh .th{aspect-ratio:9/16}
+.th img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.8);color:#fff;font-size:12px;font-weight:600;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.badge.l{background:#c4302b}
+.vt{margin:8px 0 2px;font-weight:600;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vm{color:var(--mute);font-size:13px}
+.cc{all:unset;cursor:pointer;text-align:center;display:block;padding:6px;width:100%;box-sizing:border-box}
+.cc img{width:120px;height:120px;border-radius:50%;margin:0 auto 8px;background:var(--soft)}
+.cc b{display:block;font-size:15px;line-height:1.3}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px;align-items:center}
+.tools input,.hrow input{flex:1 1 240px;max-width:380px;min-height:44px;font-size:16px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{border:0;border-radius:0;min-height:42px;background:none;padding:0 16px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){.tools input,.hrow input{flex-basis:100%;max-width:none}.tools .seg{flex:none}}
+.more{display:block;margin:22px auto 30px}
+.msg{padding:30px 10px;text-align:center;color:var(--mute)}
+.err{color:#d64545}
+.back{margin-bottom:12px}
+.plh{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.plh .th{width:220px;flex:none}
+.plh h3{margin:0 0 4px;font-size:22px;line-height:1.2}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.grid.sh{grid-template-columns:repeat(2,minmax(0,1fr))}.plh .th{width:120px}}
+</style>
+
+<style>
+dialog{border:0;border-radius:20px;padding:0;width:min(580px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,14,25,.6)}
+.dl{padding:22px}
+.dl h2{margin:0 0 6px;font-size:24px;line-height:1.1}
+.dl p,.dl li{color:var(--mute);font-size:15px}
+.dl p{margin:0 0 12px}
+.dl ol{padding-left:20px;margin:6px 0 12px}
+.phrase{font-weight:600;color:var(--ink);background:light-dark(#fff4e3,#2a2414);padding:8px 12px;border-radius:10px;margin-bottom:10px}
+dialog input,dialog textarea{width:100%;min-height:44px;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+textarea{min-height:80px}
+.drow{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+.list{list-style:none;margin:6px 0 14px;padding:0;border-top:1px solid var(--line)}
+.list li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.list li span{overflow-wrap:anywhere;color:var(--ink)}
+.list li small{display:block;color:var(--mute);font-size:13px}
+.ferr{color:#d64545;font-size:14px;min-height:1.3em;margin:6px 0 0}
+details{margin-top:12px;font-size:15px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+label{display:block;font-size:15px;font-weight:600;margin:10px 0 4px}
+</style>
+
+<dialog id="lockDlg" aria-labelledby="lockT"><div class="dl">
+  <h2 id="lockT">Ek pal ruko</h2>
+  <p>Channel list badalne se pehle yeh line type karein. Yeh rukawat jaan-boojh ke rakhi gayi hai.</p>
+  <div class="phrase" id="phrase"></div>
+  <input id="phraseIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the line above">
+  <p class="ferr" id="lockErr"></p>
+  <div class="drow"><button id="lockCancel">Rehne do</button><button class="pri" id="lockOk" disabled>Wait…</button></div>
+</div></dialog>
+
+<dialog id="mgDlg" aria-labelledby="mgT"><div class="dl">
+  <h2 id="mgT">Aapke channels</h2>
+  <p>In channels ke "Other Channels" (linked channels) apne aap jud jaate hain.</p>
+  <ul class="list" id="mgList"></ul>
+  <form id="addForm">
+    <label for="nm">Channel ka naam</label>
+    <input id="nm" placeholder="Jaise: Morning Bhajans" required>
+    <label for="cid">Channel ID ya channel link</label>
+    <input id="cid" placeholder="UCxxxxxxxxxxxxxxxxxxxxxx" required autocomplete="off" spellcheck="false">
+    <p class="ferr" id="addErr"></p>
+    <div class="drow"><button class="pri" type="submit">Add channel</button></div>
+  </form>
+  <details><summary>Channel ID kaise milegi?</summary><p>YouTube pe channel kholiye → About → <b>Share channel</b> → <b>Copy channel ID</b>. ID "UC" se shuru hoti hai, 24 characters.</p></details>
+  <details><summary>Doosre device pe list le jaana</summary>
+    <textarea id="io" spellcheck="false" aria-label="Channel list as text"></textarea>
+    <div class="drow"><button type="button" id="copyBtn">Copy</button><button type="button" id="impBtn">Import</button></div>
+    <p class="ferr" id="ioErr"></p>
+  </details>
+  <div class="drow"><button id="mgClose">Done</button></div>
+</div></dialog>
+
+<dialog id="setDlg" aria-labelledby="setT"><div class="dl">
+  <h2 id="setT">Settings</h2>
+  <label for="keyIn">YouTube Data API key</label>
+  <div style="display:flex;gap:8px"><input id="keyIn" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…"><button type="button" id="keyShow" style="flex:none">Dikhao</button></div>
+  <details id="blkBox"><summary>Chhupaye hue channels <span id="blkN"></span></summary><ul class="list" id="blkList"></ul></details>
+  <p class="ferr" id="keyErr"></p>
+  <details><summary>Free key kaise banayein (5 minute)</summary>
+    <ol>
+      <li>console.cloud.google.com kholiye, apne Google account se login karein.</li>
+      <li>Upar "Select a project" → <b>New project</b> → naam "Sukoon" → Create.</li>
+      <li>Search bar mein "YouTube Data API v3" → <b>Enable</b>.</li>
+      <li>Left menu: APIs &amp; Services → <b>Credentials</b> → Create credentials → <b>API key</b>.</li>
+      <li>Key pe click → Application restrictions: <b>Websites</b> → add <b>https://varunrocks93.github.io/*</b>. API restrictions: sirf YouTube Data API v3. Save.</li>
+      <li>Key copy karke yahan paste karein. Ye sirf isi phone/browser mein save hoti hai.</li>
+    </ol>
+  </details>
+  <div class="drow"><button id="keyClear">Key hatao</button><button id="setClose">Cancel</button><button class="pri" id="keySave">Save</button></div>
+</div></dialog>
+
+<style>
+/* ---------- polish layer ---------- */
+:root{--bg:light-dark(#faf7f1,#0c1221);--card:light-dark(#ffffff,#141c30);--ink:light-dark(#1a1c2b,#eef0f6);--mute:light-dark(#6a6f80,#98a0b6);--line:light-dark(#ebe4d6,#222d4a);--soft:light-dark(#f2ebde,#19233d);--acc:#e07b0a;--acc-soft:light-dark(#fdebd3,#3a2a12);--acc-ink:#1b1206;--shadow:0 1px 2px rgba(20,20,40,.06),0 6px 20px rgba(20,20,40,.06);--r:14px}
+body{font-weight:400;letter-spacing:.005em}
+button{transition:background-color .15s,border-color .15s,color .15s,transform .1s}
+button:active{transform:scale(.97)}
+.pri:hover{filter:brightness(1.06)}
+.chips,.tabs,.row{scrollbar-width:none}
+.chips::-webkit-scrollbar,.tabs::-webkit-scrollbar,.row::-webkit-scrollbar{display:none}
+
+/* header */
+header.top{padding:16px 0 6px}
+.brand h1{font-weight:800;letter-spacing:-.01em}
+.brand .dev{font-size:.55em;font-weight:600;color:var(--acc);margin-left:4px;vertical-align:middle}
+.brand small{font-size:13px;margin-top:2px}
+.brand svg{filter:drop-shadow(0 4px 10px rgba(224,123,10,.35))}
+
+/* channel chips */
+.chips{gap:10px;padding:12px 0 14px;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.chip{min-height:46px;background:var(--card);border-color:var(--line);font-weight:500;box-shadow:var(--shadow)}
+.chip img{width:34px;height:34px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] img{box-shadow:0 0 0 2px var(--acc)}
+.notice{background:var(--acc-soft);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:var(--r)}
+
+/* channel head */
+.banner{border-radius:20px;box-shadow:inset 0 -40px 60px rgba(0,0,0,.18),var(--shadow)}
+.chead{gap:18px;padding:18px 0 8px}
+.chead img{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--acc),0 8px 20px rgba(224,123,10,.25)}
+.chead h2{letter-spacing:-.015em}
+.chead .meta{font-size:14px;font-weight:500}
+
+/* tabs as pills */
+.tabs{gap:8px;border-bottom:0;margin:12px 0 18px;padding:2px 0}
+.tab{min-height:40px;border:1px solid var(--line);border-radius:999px;padding:0 16px;font-weight:600;color:var(--mute);background:var(--card)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab:hover:not([aria-selected=true]){color:var(--ink);border-color:var(--mute)}
+
+/* shelves + cards */
+.shelf{margin:0 0 32px;animation:fadein .35s ease-out}
+.shelf h3{font-size:19px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.grid{gap:22px 16px;animation:fadein .35s ease-out}
+.th{border-radius:var(--r);box-shadow:var(--shadow);isolation:isolate}
+.th img{transition:transform .35s ease}
+.vt{font-size:15px;font-weight:600;line-height:1.38;margin:10px 2px 3px}
+.vm{font-size:13px;color:var(--mute);margin:0 2px}
+.badge{border-radius:6px;font-size:12px;letter-spacing:.02em;padding:1px 6px;background:rgba(10,12,20,.78);backdrop-filter:blur(4px)}
+.badge.l{background:#d11a2a}
+.prog{height:3px;background:rgba(255,255,255,.3)}
+.prog i{background:#ff2d3d}
+.bm{width:36px;min-height:36px;top:8px;right:8px;border-radius:10px;background:rgba(12,16,30,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.done{border:0;background:var(--soft);border-radius:10px;min-height:34px;font-weight:500;margin:8px 2px 0}
+.done:hover{background:var(--line)}
+.cc{border-radius:var(--r);padding:12px 8px}
+.cc img{width:104px;height:104px;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--line)}
+.cc b{font-weight:600;margin-top:4px}
+@media(hover:hover){
+  .vc:hover .th img{transform:scale(1.04)}
+  .vc:hover .vt{color:var(--acc)}
+  .vcw .bm[aria-pressed=false]{opacity:0;transition:opacity .15s}
+  .vcw:hover .bm,.vcw:focus-within .bm{opacity:1}
+  .cc:hover{background:var(--card);box-shadow:var(--shadow)}
+}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* skeletons */
+.sk{display:block;border-radius:8px;background:linear-gradient(90deg,var(--soft) 25%,var(--line) 50%,var(--soft) 75%);background-size:300% 100%;animation:shimmer 1.3s infinite linear}
+.skt{aspect-ratio:16/9;border-radius:var(--r)}
+.sk1{height:14px;margin:12px 0 8px;width:88%}
+.sk2{height:12px;width:55%}
+.skh{display:inline-block;width:180px;height:20px}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:0 0}}
+
+/* tools, search */
+.tools input:focus,.hrow input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.seg{box-shadow:var(--shadow)}
+.msg{padding:48px 16px;font-size:15px;line-height:1.6;max-width:44ch;margin:0 auto}
+.msg::before{content:"";display:block;width:56px;height:56px;margin:0 auto 12px;opacity:.85;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 12c6 8 6 17 0 25-6-8-6-17 0-25z' fill='%23e07b0a'/%3E%3Cpath d='M12 36c10-2 17 2 20 9-9 2-15-1-20-9zm40 0c-10-2-17 2-20 9 9 2 15-1 20-9z' fill='%23f4b65a'/%3E%3C/svg%3E")}
+.msg.err::before{filter:grayscale(1)}
+
+/* later / history headers */
+.lhead{border-bottom:0;padding:18px 0 6px;margin-bottom:18px}
+.lhead h2{letter-spacing:-.015em}
+.dgrp{font-size:16px;font-weight:700;color:var(--mute);text-transform:none;margin:0 0 12px}
+
+/* player */
+.player{background:var(--bg)}
+.stage{box-shadow:0 12px 34px rgba(0,0,0,.25)}
+.pbar h2{font-weight:600}
+.pbar button{border-color:var(--line);background:var(--card)}
+#pClose{width:40px;padding:0;font-size:16px}
+@media(max-width:600px){.player{background:var(--card)}.stage{box-shadow:none}}
+
+/* nav */
+@media(min-width:861px){
+  .nav{gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;box-shadow:var(--shadow)}
+  .nav button{border:0;background:none;min-height:40px;border-radius:12px;font-weight:500;color:var(--mute)}
+  .nav button:hover{color:var(--ink);background:var(--soft)}
+  .nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
+}
+@media(max-width:860px){
+  .nav{background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--line)}
+  .nav button{font-size:11.5px;font-weight:600;gap:3px}
+  .nav button svg{box-sizing:content-box;padding:4px 18px;border-radius:999px;transition:background-color .2s}
+  .nav button[aria-current=page]{color:var(--ink)}
+  .nav button[aria-current=page] svg{background:var(--acc-soft);color:var(--acc)}
+  #laterN:not(:empty){top:0;left:calc(50% + 8px)}
+}
+
+/* toast + dialogs */
+.toast{border-radius:999px;padding:10px 20px;font-weight:500;animation:fadein .2s ease-out}
+dialog{border-radius:22px}
+dialog[open]{animation:fadein .2s ease-out}
+dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+</style>
+<style>
+/* ---------- design: Swasth Rasoi ----------
+   Palette: haldi #E6A817, methi green #2F6B3A, chilli #C7372F, chhaas white #F5F7F2, kitchen slate #1D2A22.
+   Type: Kalam (a handwritten recipe-card hand) for names and headings; Mukta for everything else.
+   The one memorable thing: the search card, ruled like a page from a recipe notebook. */
+:root{--bg:light-dark(#f5f7f2,#0f1712);--card:light-dark(#ffffff,#17221a);--ink:light-dark(#1d2a22,#eef3ee);--mute:light-dark(#5f6e64,#9fb0a4);--line:light-dark(#dfe7da,#26382c);--soft:light-dark(#e9efe4,#1b2a20);--acc:#e6a817;--acc-ink:#2a1f00;--acc-soft:light-dark(#fbefca,#3a3212);--leaf:light-dark(#2f6b3a,#7cc36a);--kum:#c7372f;--on-leaf:light-dark(#ffffff,#0f1712);--hand:"Kalam",cursive}
+.brand h1,.chead h2,.lhead h2,.shelf h3,.dl h2,.hero h2{font-family:var(--hand);font-weight:700;letter-spacing:0}
+.brand h1{font-size:28px}.brand .dev{font-family:Mukta,sans-serif;font-weight:600;font-size:.5em;color:var(--leaf)}
+.chead h2,.lhead h2{font-size:34px}.shelf h3{font-size:23px}
+@media(max-width:600px){.chead h2,.lhead h2{font-size:28px}.shelf h3{font-size:21px}.brand h1{font-size:24px}}
+.th,.chip,.seg,.banner{box-shadow:none}.shelf,.grid{animation:none}.th{border-radius:12px}
+@media(hover:hover){.vc:hover .th img{transform:none}.vc:hover .vt{color:inherit}.vc:hover .th{outline:2px solid var(--acc);outline-offset:2px}}
+.prog i{background:var(--kum)}.badge.l{background:var(--kum)}
+.vm.sm{display:flex;flex-wrap:wrap;gap:2px 10px}
+.done.hide{color:var(--mute);font-size:13px}
+/* channel switcher */
+.chips{display:flex;gap:14px;padding:16px 8px;margin:0 -8px;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.chip{all:unset;cursor:pointer;flex:none;width:76px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border-radius:14px}
+.chip:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.chip .ring{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:0 0 0 2px var(--line);transition:box-shadow .25s}
+.chip .ring img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.chip .ring b{font-family:var(--hand);font-size:24px;color:var(--mute)}
+.chip .nm{font-size:12.5px;line-height:1.25;font-weight:500;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:76px}
+.chip[aria-pressed=true]{background:none;color:inherit}
+.chip[aria-pressed=true] .ring{box-shadow:0 0 0 3px var(--leaf),0 0 0 6px var(--acc-soft)}
+.chip[aria-pressed=true] .nm{color:var(--ink);font-weight:600}
+.chip.add .ring{background:none;box-shadow:inset 0 0 0 2px var(--line)}
+.chip.lit .ring{animation:sprout .5s ease-out}
+@keyframes sprout{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:none}}
+@media(min-width:861px){.chips{-webkit-mask-image:none;mask-image:none;flex-wrap:wrap;overflow:visible}}
+/* channel head */
+.banner{border-radius:18px}
+.banner+.chead{padding-top:0;align-items:flex-start}.banner+.chead>div{padding-top:10px}
+.banner+.chead img{margin-top:-40px;position:relative;border:4px solid var(--bg);box-shadow:0 0 0 2px var(--leaf)}
+.chead img{box-shadow:0 0 0 2px var(--leaf)}
+.chead .meta{display:flex;flex-wrap:wrap;gap:4px 14px}
+@media(max-width:600px){.banner+.chead img{margin-top:-26px}.banner+.chead>div{padding-top:6px}}
+.shelf h3 .vc{font-family:Mukta,system-ui,sans-serif;font-size:14px;font-weight:600;color:var(--leaf);width:auto}
+.tab{background:none}.tab[aria-selected=true]{background:var(--leaf);color:var(--on-leaf);border-color:var(--leaf)}
+.chip[aria-pressed=true] .ring img{box-shadow:none}
+/* search: a page from a recipe notebook */
+.hero{margin:6px 0 22px;padding:22px 22px 16px;border-radius:18px;background:
+  linear-gradient(90deg,transparent 36px,color-mix(in srgb,var(--kum) 35%,transparent) 36px 37px,transparent 37px),
+  repeating-linear-gradient(180deg,transparent 0 33px,color-mix(in srgb,var(--leaf) 16%,transparent) 33px 34px),var(--acc-soft);
+  border:1px solid color-mix(in srgb,var(--acc) 40%,transparent)}
+.hero h2{margin:0 0 12px 26px;font-size:30px;line-height:1.15;color:var(--ink)}
+.sbox{display:flex;gap:8px;margin-left:26px}
+.sbox input{flex:1 1 0;min-width:0;width:100%;min-height:52px;font-size:17px;padding:10px 16px;border-radius:14px;border:2px solid color-mix(in srgb,var(--acc) 55%,transparent);background:var(--card);color:var(--ink)}
+.sbox input:focus{outline:none;border-color:var(--leaf);box-shadow:0 0 0 3px color-mix(in srgb,var(--leaf) 22%,transparent)}
+.sbox .pri{flex:none;min-height:52px;padding:0 20px;background:var(--leaf);border-color:var(--leaf);color:var(--on-leaf)}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0 26px}
+.topics button{min-height:38px;border-radius:999px;background:var(--card);font-weight:600;color:var(--mute)}
+.topics button[aria-checked=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.snote{margin:10px 0 0 26px;font-size:13px;color:var(--mute)}
+.sugg{display:flex;flex-wrap:wrap;gap:8px}
+.sugg button{border-radius:999px;background:var(--card);font-weight:500}
+.wide{width:100%;min-height:52px;white-space:normal;line-height:1.3;padding:8px 16px;background:var(--leaf);border-color:var(--leaf);color:var(--on-leaf)}
+@media(max-width:600px){.hero{padding:18px 14px 14px;background:repeating-linear-gradient(180deg,transparent 0 33px,color-mix(in srgb,var(--leaf) 16%,transparent) 33px 34px),var(--acc-soft)}
+  .hero h2,.sbox,.topics,.snote{margin-left:0}.hero h2{font-size:26px}.sbox .pri{padding:0 14px}}
+@media(max-width:860px){.nav button[aria-current=page] svg{background:var(--acc-soft);color:var(--leaf)}}
+@media(min-width:861px){.nav button[aria-current=page]{background:var(--leaf);color:var(--on-leaf)}}
+</style>
+<script>
+{
+const KW='swasth.later',K='swasth.channels',KL='swasth.last',KK='swasth.key',KLINK='swasth.linked',KC='swasth.cache.';
+const PHRASE='Main sehat ke liye soch-samajh ke dekhunga';
+const B='https://www.googleapis.com/youtube/v3/';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const DEFAULTS=[{name:'Fit Tuber',id:'UCYC6Vcczj8v-Y5OgpEJTFBw'},{name:'Fit Tuber Hindi',id:'UCDWVNwQce16D16tPc5NBYlQ'},{name:'Trustified',id:'UClx75U-9bntP-qaQkcETNRg'},{name:'Satvic Movement',id:'UC53cAvFeWsNwsfCQnJmLjDQ'}];
+const DEFV=2;
+const okId=id=>/^UC[\w-]{22}$/.test(id);
+
+let roots=(get(K,null)||DEFAULTS).filter(c=>c&&okId(c.id));
+if((+get('swasth.defv',1))<DEFV){const have=new Set(roots.map(r=>r.id));DEFAULTS.forEach(d=>{if(!have.has(d.id))roots.push(d)});try{localStorage.setItem(K,JSON.stringify(roots))}catch(e){}put('swasth.defv',DEFV)}
+let linked=get(KLINK,{}); // rootId -> [ids]
+let info={}; // channelId -> channel info
+let key=get(KK,'')||get('sukoon.key','');
+let cur=get(KL,null);
+let tab='home', plOpen=null, lists={}, filt='', sortPop=false;
+
+/* ---------- API with cache ---------- */
+const mem={};
+async function api(path,params,ttl=6*3600e3){
+  const q=new URLSearchParams(params).toString();
+  const ck=path+'?'+q;
+  if(ttl&&mem[ck]) return mem[ck];
+  const c=get(KC+ck,null);
+  if(c&&Date.now()-c.t<ttl) return mem[ck]=c.d;
+  const r=await fetch(`${B}${path}?${q}&key=${encodeURIComponent(key)}`);
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok){
+    const reason=d?.error?.errors?.[0]?.reason||'';
+    const m=reason==='quotaExceeded'?'Aaj ka API quota khatam ho gaya. Kal phir chalega.':
+      (reason==='keyInvalid'||r.status===400)?'API key galat lag rahi hai. Settings mein check karein.':
+      r.status===403?'Key ko permission nahi mili. Key restrictions aur "YouTube Data API v3" enable check karein.':
+      'YouTube se data nahi aaya ('+r.status+').';
+    throw new Error(m);
+  }
+  try{localStorage.setItem(KC+ck,JSON.stringify({t:Date.now(),d}))}catch(e){pruneCache()}
+  return mem[ck]=d;
+}
+function pruneCache(){try{Object.keys(localStorage).filter(k=>k.startsWith(KC)).forEach(k=>localStorage.removeItem(k))}catch(e){}}
+const th=t=>(t?.maxres||t?.standard||t?.high||t?.medium||t?.default)?.url||'';
+
+async function loadChannels(ids){
+  const need=ids.filter(id=>!info[id]);
+  for(let i=0;i<need.length;i+=50){
+    const d=await api('channels',{part:'snippet,statistics,brandingSettings,contentDetails',id:need.slice(i,i+50).join(','),maxResults:50});
+    (d.items||[]).forEach(c=>{info[c.id]={id:c.id,title:c.snippet.title,handle:c.snippet.customUrl||'',desc:c.snippet.description||'',
+      avatar:th(c.snippet.thumbnails),banner:c.brandingSettings?.image?.bannerExternalUrl||'',
+      subs:c.statistics?.hiddenSubscriberCount?null:+c.statistics?.subscriberCount,vids:+c.statistics?.videoCount}});
+  }
+}
+async function sections(id){
+  const d=await api('channelSections',{part:'snippet,contentDetails',channelId:id});
+  return (d.items||[]).sort((a,b)=>(a.snippet.position??0)-(b.snippet.position??0));
+}
+async function plItems(listId,token){
+  const p={part:'snippet,contentDetails',playlistId:listId,maxResults:50};if(token)p.pageToken=token;
+  const d=await api('playlistItems',p);
+  const items=(d.items||[]).filter(i=>!/^(Private|Deleted) video$/.test(i.snippet.title)).map(i=>({
+    id:i.contentDetails.videoId,title:i.snippet.title,thumb:th(i.snippet.thumbnails),date:i.contentDetails.videoPublishedAt||i.snippet.publishedAt}));
+  await enrich(items);
+  return {items,next:d.nextPageToken||null,total:d.pageInfo?.totalResults};
+}
+async function enrich(items){
+  const ids=items.map(v=>v.id).filter(Boolean);
+  for(let i=0;i<ids.length;i+=50){
+    const d=await api('videos',{part:'contentDetails,statistics,snippet',id:ids.slice(i,i+50).join(',')});
+    const by={};(d.items||[]).forEach(v=>by[v.id]=v);
+    items.forEach(v=>{const x=by[v.id];if(!x)return;v.dur=dur(x.contentDetails?.duration);v.views=+x.statistics?.viewCount||0;v.live=x.snippet?.liveBroadcastContent;});
+  }
+}
+async function channelPlaylists(id,token){
+  const p={part:'snippet,contentDetails,status',channelId:id,maxResults:50};if(token)p.pageToken=token;
+  const d=await api('playlists',p);
+  return {items:(d.items||[]).map(plMap),next:d.nextPageToken||null};
+}
+async function playlistsById(ids){
+  if(!ids.length) return [];
+  const d=await api('playlists',{part:'snippet,contentDetails,status',id:ids.slice(0,50).join(','),maxResults:50});
+  return (d.items||[]).map(plMap);
+}
+const plMap=p=>({id:p.id,title:p.snippet.title,thumb:th(p.snippet.thumbnails),count:p.contentDetails?.itemCount??0,podcast:p.status?.podcastStatus==='enabled'});
+
+/* ---------- formatting ---------- */
+function dur(s){const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(s||'');if(!m)return '';const h=+m[1]||0,mi=+m[2]||0,se=+m[3]||0;
+  if(!h&&!mi&&!se)return '';const p=n=>String(n).padStart(2,'0');return h?`${h}:${p(mi)}:${p(se)}`:`${mi}:${p(se)}`}
+function num(n){if(n==null||isNaN(n))return '';if(n>=1e7)return (n/1e7).toFixed(1).replace(/\.0$/,'')+' Cr';if(n>=1e5)return (n/1e5).toFixed(1).replace(/\.0$/,'')+' L';if(n>=1e3)return (n/1e3).toFixed(1).replace(/\.0$/,'')+'K';return String(n)}
+function ago(d){if(!d)return '';const s=(Date.now()-new Date(d))/1e3;const u=[[31536e3,'saal'],[2592e3,'mahine'],[604800,'hafte'],[86400,'din'],[3600,'ghante'],[60,'minute']];
+  for(const [n,w] of u){if(s>=n){return Math.floor(s/n)+' '+w+' pehle'}}return 'abhi'}
+
+/* ---------- cards ---------- */
+const BM='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+const vidx={};
+const later=()=>{const a=get(KW,[]);return Array.isArray(a)?a.filter(x=>x&&typeof x.id==='string'):[]};
+let laterSet=new Set(later().map(x=>x.id));
+function bmBtn(id){const on=laterSet.has(id);return `<button class="bm" data-bm="${esc(id)}" aria-pressed="${on}" aria-label="${on?'Baad mein list se hatao':'Baad mein dekhne ke liye save karein'}" title="${on?'Saved':'Baad mein dekhein'}">${BM}</button>`}
+function vCard(v,list,short){
+  vidx[v.id]={id:v.id,title:v.title,thumb:v.thumb,dur:v.dur||'',ch:cur,chTitle:info[cur]?.title||''};
+  const b=v.live==='live'?'<span class="badge l">LIVE</span>':v.live==='upcoming'?'<span class="badge l">Upcoming</span>':v.dur?`<span class="badge">${esc(v.dur)}</span>`:'';
+  return `<button class="vc" data-v="${esc(v.id)}" data-l="${esc(list||'')}" data-t="${esc(v.title)}"><div class="th"><img loading="lazy" alt="" src="${esc(v.thumb)}">${short?'':b}${progBar(v.id)}</div><div class="vt">${esc(v.title)}</div><div class="vm">${v.views?esc(num(v.views))+' views · ':''}${esc(ago(v.date))}</div></button>${bmBtn(v.id)}</div>`.replace(/^/,'<div class="vcw">');
+}
+const pCard=p=>`<button class="vc" data-p="${esc(p.id)}"><div class="th"><img loading="lazy" alt="" src="${esc(p.thumb)}"><span class="badge">${esc(p.count)} videos</span></div><div class="vt">${esc(p.title)}</div><div class="vm">Playlist dekhein</div></button>`;
+const cCard=c=>`<button class="cc" data-c="${esc(c.id)}"><img loading="lazy" alt="" src="${esc(c.avatar)}"><b>${esc(c.title)}</b><span class="vm">${c.subs!=null?esc(num(c.subs))+' subscribers':''}</span></button>`;
+
+/* ---------- allowed channels ---------- */
+function allIds(){const s=new Set(roots.map(r=>r.id));roots.forEach(r=>(linked[r.id]||[]).forEach(i=>s.add(i)));return [...s]}
+async function discoverLinked(){
+  for(const r of roots){
+    try{const secs=await sections(r.id);
+      linked[r.id]=[...new Set(secs.filter(s=>s.snippet.type==='multipleChannels').flatMap(s=>s.contentDetails?.channels||[]).filter(okId))];
+    }catch(e){}
+  }
+  put(KLINK,linked);
+}
+
+/* ---------- render: chips ---------- */
+function renderChips(){
+  const ids=key?allIds():roots.map(r=>r.id);
+  $('chips').innerHTML=ids.map(id=>{const c=info[id],r=roots.find(x=>x.id===id);const n=c?.title||r?.name||'Channel';
+    const short=n.replace(/\s+by\s+.*$/i,'').replace(/\s+-\s+.*$/,'');
+    return `<button class="chip" data-id="${esc(id)}" aria-pressed="${id===cur}" title="${esc(n)}"><span class="ring">${c?.avatar?`<img alt="" src="${esc(c.avatar)}">`:`<b>${esc(short.slice(0,1))}</b>`}</span><span class="nm">${esc(short)}</span></button>`}).join('')
+   +`<button class="chip add" id="chipAdd" title="Channel jodein"><span class="ring"><b>+</b></span><span class="nm">Jodein</span></button>`;
+  const ad=$('chipAdd');if(ad)ad.onclick=e=>{e.stopPropagation();$('manageBtn').click()};
+}
+
+/* ---------- player ---------- */
+let curVid=null,ytp=null,ytReady=null;
+function loadYT(){
+  if(ytReady) return ytReady;
+  ytReady=new Promise((res,rej)=>{
+    if(window.YT&&window.YT.Player) return res();
+    const prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=()=>{try{prev&&prev()}catch(e){}res()};
+    const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>rej(new Error('api'));
+    document.head.appendChild(sc);setTimeout(()=>rej(new Error('timeout')),9000);
+  }).catch(e=>{ytReady=null;throw e});
+  return ytReady;
+}
+function killPlayer(){try{ytp&&ytp.destroy&&ytp.destroy()}catch(e){}ytp=null;$('stage').innerHTML=''}
+async function play(id,list,title,next){
+  curVid=id;
+  const h=histGet(id);
+  const start=h&&h.len&&h.pos>15&&h.pos<h.len-30?Math.floor(h.pos):0;
+  saveProgress(id,h?.pos||0,h?.len||0,title);
+  syncLaterUI();
+  $('pTitle').textContent=title||'';
+  $('player').hidden=false;
+  window.scrollTo({top:0,behavior:'smooth'});
+  killPlayer();
+  try{
+    await loadYT();
+    if(curVid!==id) return;
+    $('stage').innerHTML='<div id="ytp"></div>';
+    const pv={rel:0,playsinline:1,autoplay:1,modestbranding:1,iv_load_policy:3,origin:location.origin,start};
+    if(list){pv.list=list;pv.listType='playlist'}
+    else if(next&&next.length) pv.playlist=next.slice(0,50).join(',');
+    ytp=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:id,playerVars:pv,
+      events:{onStateChange:e=>{if(e.data===0||e.data===2)tick(true)}}});
+  }catch(e){
+    if(curVid!==id) return;
+    let src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1&autoplay=1&iv_load_policy=3${start?'&start='+start:''}`;
+    if(list) src+=`&list=${encodeURIComponent(list)}`;
+    else if(next&&next.length) src+=`&playlist=${next.slice(0,50).map(encodeURIComponent).join(',')}`;
+    $('stage').innerHTML=`<iframe title="Player" src="${src}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  }
+}
+function tick(force){
+  if(!ytp||!ytp.getPlayerState) return;
+  let st,d,t,l;
+  try{st=ytp.getPlayerState();d=ytp.getVideoData()||{};t=ytp.getCurrentTime();l=ytp.getDuration()}catch(e){return}
+  if(!force&&st!==1) return;
+  const vid=d.video_id;if(!vid) return;
+  if(vid!==curVid){curVid=vid;if(d.title)$('pTitle').textContent=d.title;syncLaterUI()}
+  saveProgress(vid,st===0?l:t,l,d.title,d.author);
+}
+setInterval(tick,5000);
+let miniH=0,miniRaf=0;
+function miniCheck(){
+  miniRaf=0;const pl=$('player'),sn=$('pSent');
+  const desk=matchMedia('(min-width:1024px)').matches;
+  if(!desk||pl.hidden){if(pl.classList.contains('mini')){pl.classList.remove('mini');sn.style.height='0'}return}
+  const top=sn.getBoundingClientRect().top;
+  if(!pl.classList.contains('mini')){
+    const h=pl.offsetHeight;if(top+h*0.6<0){miniH=h;sn.style.height=h+'px';pl.classList.add('mini')}
+  }else if(top+miniH*0.6>=0){pl.classList.remove('mini');sn.style.height='0'}
+}
+addEventListener('scroll',()=>{if(!miniRaf)miniRaf=requestAnimationFrame(miniCheck)},{passive:true});
+addEventListener('resize',()=>{if(!miniRaf)miniRaf=requestAnimationFrame(miniCheck)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)tick(true)});
+function simplePlayer(){
+  killPlayer();curVid=null;
+  const list='UULF'+cur.slice(2);
+  $('stage').innerHTML=`<iframe title="Player" src="https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(list)}&rel=0&modestbranding=1&playsinline=1" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  $('pTitle').textContent='Latest videos';$('player').hidden=false;
+}
+$('pClose').onclick=()=>{tick(true);killPlayer();$('player').hidden=true;$('player').classList.remove('mini');$('pSent').style.height='0';curVid=null;syncLaterUI()};
+$('pLater').onclick=()=>{if(curVid)toggleLater(curVid)};
+
+/* ---------- baad mein dekhein ---------- */
+let mode='ch',toastT;
+function setNav(m){mode=m;[['homeBtn','ch'],['searchBtn','search'],['laterBtn','later'],['histBtn','hist']].forEach(([b,k])=>{const el=$(b);if(k===m)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')})}
+function toast(m){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
+  t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},2200)}
+function syncLaterUI(){
+  const n=laterSet.size;$('laterN').textContent=n?String(n):'';
+  document.querySelectorAll('.bm').forEach(b=>{const on=laterSet.has(b.dataset.bm);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Baad mein list se hatao':'Baad mein dekhne ke liye save karein');b.title=on?'Saved':'Baad mein dekhein'});
+  const pl=$('pLater');pl.hidden=!curVid||(!vidx[curVid]&&!laterSet.has(curVid));
+  const on=!!curVid&&laterSet.has(curVid);pl.setAttribute('aria-pressed',on);pl.textContent=on?'Saved ✓':'Baad mein';
+}
+function toggleLater(id){
+  let a=later();
+  if(a.some(x=>x.id===id)){a=a.filter(x=>x.id!==id);toast('List se hata diya');}
+  else{const v=vidx[id];if(!v)return;a.push({...v,added:Date.now()});toast('Baad mein dekhne ke liye save ho gaya');}
+  put(KW,a);laterSet=new Set(a.map(x=>x.id));syncLaterUI();
+  if(mode==='later')renderLater();
+}
+function laterCard(v){
+  vidx[v.id]=vidx[v.id]||v;
+  return `<div class="vcw"><button class="vc" data-v="${esc(v.id)}" data-l="" data-t="${esc(v.title)}" data-later="1"><div class="th"><img loading="lazy" alt="" src="${esc(v.thumb)}">${v.dur?`<span class="badge">${esc(v.dur)}</span>`:''}</div><div class="vt">${esc(v.title)}</div><div class="vm">${v.chTitle?esc(v.chTitle)+' · ':''}save kiya ${esc(ago(v.added))}</div></button>${bmBtn(v.id)}<button class="done" data-done="${esc(v.id)}">Dekh li ✓</button></div>`;
+}
+function renderLater(){
+  setNav('later');plOpen=null;
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));
+  const a=later();
+  $('tabs').hidden=true;
+  $('chHead').innerHTML=`<div class="lhead"><div><h2>Baad mein dekhein</h2><div class="vm">${a.length} videos · jis order mein save ki</div></div>${a.length?'<button class="pri" id="laterPlay">▶ Sab chalao</button>':''}</div>`;
+  $('content').innerHTML=a.length?`<div class="grid">${a.map(laterCard).join('')}</div>`:
+    '<div class="msg">Abhi list khaali hai. Kisi bhi video ke thumbnail pe bookmark ka nishaan dabaiye, woh yahan aa jayegi.</div>';
+  const lp=$('laterPlay');if(lp)lp.onclick=()=>play(a[0].id,'',a[0].title,a.slice(1,50).map(x=>x.id));
+}
+$('laterBtn').onclick=()=>{renderLater();window.scrollTo({top:0,behavior:'smooth'})};
+
+/* ---------- watch history ---------- */
+const KH='swasth.history';
+let histMem=null,histQ='',clearArm=false;
+function histAll(){if(histMem)return histMem;const a=get(KH,[]);histMem=Array.isArray(a)?a.filter(x=>x&&typeof x.id==='string'):[];return histMem}
+const histGet=id=>histAll().find(x=>x.id===id);
+function saveProgress(id,pos,len,title,author){
+  const a=histAll();const i=a.findIndex(x=>x.id===id);const e=i>=0?a.splice(i,1)[0]:{id};
+  const v=vidx[id]||{};
+  e.title=v.title||e.title||title||'';
+  e.thumb=v.thumb||e.thumb||`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+  e.dur=v.dur||e.dur||'';
+  e.chTitle=v.chTitle||e.chTitle||author||'';
+  e.ch=v.ch||e.ch||'';
+  if(len>0){e.len=Math.floor(len);e.pos=Math.floor(Math.min(pos,len))}
+  e.at=Date.now();
+  a.unshift(e);if(a.length>500)a.length=500;
+  put(KH,a);
+  document.querySelectorAll(`.vc[data-v="${CSS.escape(id)}"] .th`).forEach(th=>{const old=th.querySelector('.prog');if(old)old.remove();th.insertAdjacentHTML('beforeend',progBar(id))});
+}
+function progBar(id){const h=histGet(id);if(!h||!h.len)return '';const p=Math.max(3,Math.min(100,Math.round(h.pos/h.len*100)));return `<div class="prog"><i style="width:${p}%"></i></div>`}
+function dayLabel(t){const d=new Date(t),n=new Date();const a=new Date(n.getFullYear(),n.getMonth(),n.getDate()),b=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  const diff=Math.round((a-b)/864e5);if(diff===0)return 'Aaj';if(diff===1)return 'Kal';if(diff<7)return diff+' din pehle';
+  return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'})}
+function contCard(v){
+  vidx[v.id]=vidx[v.id]||{id:v.id,title:v.title,thumb:v.thumb,dur:v.dur,chTitle:v.chTitle,ch:v.ch};
+  const left=Math.max(1,Math.round((v.len-v.pos)/60));
+  return `<div class="vcw"><button class="vc" data-v="${esc(v.id)}" data-l="" data-t="${esc(v.title)}"><div class="th"><img loading="lazy" alt="" src="${esc(v.thumb)}"><span class="badge">${left} min baaki</span>${progBar(v.id)}</div><div class="vt">${esc(v.title||'Video')}</div><div class="vm">${esc(ago(v.at))} dekhi thi</div></button></div>`;
+}
+function histCard(v){
+  vidx[v.id]=vidx[v.id]||{id:v.id,title:v.title,thumb:v.thumb,dur:v.dur,chTitle:v.chTitle};
+  const pct=v.len?Math.round(v.pos/v.len*100):0;
+  return `<div class="vcw"><button class="vc" data-v="${esc(v.id)}" data-l="" data-t="${esc(v.title)}"><div class="th"><img loading="lazy" alt="" src="${esc(v.thumb)}">${v.dur?`<span class="badge">${esc(v.dur)}</span>`:''}${progBar(v.id)}</div><div class="vt">${esc(v.title||'Video')}</div><div class="vm">${v.chTitle?esc(v.chTitle)+' · ':''}${pct>=95?'Poori dekhi':pct?pct+'% dekhi':'Shuru ki'}</div></button>${bmBtn(v.id)}<button class="done" data-hrm="${esc(v.id)}">History se hatao</button></div>`;
+}
+function renderHist(){
+  setNav('hist');plOpen=null;clearArm=false;
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));
+  $('tabs').hidden=true;
+  const all=histAll();
+  $('chHead').innerHTML=`<div class="lhead"><div><h2>Watch history</h2><div class="vm">${all.length} videos · sirf is phone/browser mein save</div></div>
+   <div class="hrow"><input id="hq" type="search" placeholder="History mein dhundhein…" value="${esc(histQ)}" aria-label="Search history">${all.length?'<button id="hClear" class="danger">Saari history mitao</button>':''}</div></div>`;
+  const q=$('hq');q.oninput=()=>{histQ=q.value;drawHist()};
+  const c=$('hClear');if(c)c.onclick=()=>{if(!clearArm){clearArm=true;c.textContent='Pakka? Dobara dabaiye';setTimeout(()=>{clearArm=false;if($('hClear'))$('hClear').textContent='Saari history mitao'},4000);return}
+    histMem=[];put(KH,[]);toast('History mita di');renderHist()};
+  drawHist();
+}
+function drawHist(){
+  const q=histQ.trim().toLowerCase();
+  const a=histAll().filter(v=>!q||(v.title||'').toLowerCase().includes(q)||(v.chTitle||'').toLowerCase().includes(q));
+  if(!a.length){$('content').innerHTML=`<div class="msg">${histAll().length?'Kuch nahi mila.':'Abhi koi video nahi dekhi. Jo bhi dekhenge, yahan yaad rahegi.'}</div>`;return}
+  const groups=[];a.forEach(v=>{const l=dayLabel(v.at);const g=groups[groups.length-1];if(g&&g.l===l)g.v.push(v);else groups.push({l,v:[v]})});
+  $('content').innerHTML=groups.map(g=>`<section class="shelf"><h3 class="dgrp">${esc(g.l)}</h3><div class="grid">${g.v.map(histCard).join('')}</div></section>`).join('');
+}
+$('histBtn').onclick=()=>{renderHist();window.scrollTo({top:0,behavior:'smooth'})};
+
+/* ---------- search: own channels + topic-filtered YouTube ---------- */
+const KB='swasth.blocked',KQ='swasth.quota',KIX='swasth.idx.';
+const TOPICS={food:{id:'/m/02wbm',label:'Khana'},fit:{id:'/m/027x7n',label:'Fitness & Yoga'},health:{id:'/m/0kt51',label:'Sehat'}};
+const FITW=/yoga|asana|aasan|namaskar|workout|exercise|kasrat|gym|weight|pranayam|stretch|walk|running|abs|plank|squat|vyayam|surya|kapalbhati|anulom|योग|आसन|व्यायाम|कसरत|प्राणायाम/i;
+const HEALTHW=/sugar|diabetes|\bbp\b|thyroid|liver|kidney|immunity|gut|digestion|skin|hair|sleep|pcos|cholesterol|acidity|detox|डायबिटीज|बीमारी/i;
+const BAN=/prank|challenge|reaction|mukbang|vlog|roast|#shorts|\bshorts\b|asmr|gone wrong/i;
+const SUGG=['Shahi paneer','Moong dal chilla','Ragi roti','Surya namaskar','Weight loss breakfast','Kapalbhati pranayam'];
+let sq='',stopic=get('swasth.topic','food'),topicManual=false,gRes=null,gNext=null,gBusy=false,gErr='',idxState='idle',idxMsg='';
+const blocked=()=>{const a=get(KB,[]);return Array.isArray(a)?a.filter(x=>x&&x.id):[]};
+function quotaToday(){const q=get(KQ,{})||{};return q.d===new Date().toDateString()?(+q.n||0):0}
+function quotaAdd(){put(KQ,{d:new Date().toDateString(),n:quotaToday()+1})}
+const decodeEnt=x=>{const t=document.createElement('textarea');t.innerHTML=String(x??'');return t.value};
+const durSec=d=>{if(!d)return null;return d.split(':').reduce((a,n)=>a*60+(+n||0),0)};
+function autoTopic(){if(topicManual)return;stopic=FITW.test(sq)?'fit':HEALTHW.test(sq)?'health':'food'}
+let idxMem={};
+async function buildIndex(){
+  if(idxState==='busy'||idxState==='ready')return;idxState='busy';
+  const ids=roots.map(r=>r.id);let total=0;
+  for(const [k,id] of ids.entries()){
+    const c=get(KIX+id,null);
+    if(c&&Array.isArray(c.v)&&Date.now()-c.t<24*3600e3){idxMem[id]=c.v;total+=c.v.length;continue}
+    const list='UULF'+id.slice(2);let tok=null,out=[],pages=0;
+    do{
+      const q=new URLSearchParams({part:'snippet,contentDetails',playlistId:list,maxResults:50});if(tok)q.set('pageToken',tok);
+      let r,d;try{r=await fetch(`${B}playlistItems?${q}&key=${encodeURIComponent(key)}`);d=await r.json()}catch(e){break}
+      if(!r.ok)break;
+      (d.items||[]).forEach(i=>{const t=i.snippet.title;if(/^(Private|Deleted) video$/.test(t))return;out.push([i.contentDetails.videoId,t,i.contentDetails.videoPublishedAt||i.snippet.publishedAt||''])});
+      tok=d.nextPageToken;pages++;
+      idxMsg=`Aapke channels ki videos taiyaar ho rahi hain (${k+1}/${ids.length}, ${total+out.length} videos)`;
+      if(mode==='search'&&!sq.trim())drawSearch();
+    }while(tok&&pages<40);
+    idxMem[id]=out;total+=out.length;
+    try{localStorage.setItem(KIX+id,JSON.stringify({t:Date.now(),v:out}))}catch(e){}
+  }
+  idxState='ready';idxMsg=`${total} videos taiyaar`;if(mode==='search')drawSearch();
+}
+function localSearch(q){
+  const words=q.toLowerCase().split(/\s+/).filter(Boolean);if(!words.length)return[];
+  const res=[];
+  for(const r of roots){const arr=idxMem[r.id]||[];const nm=info[r.id]?.title||r.name;
+    for(const [id,t,d] of arr){const lt=t.toLowerCase();if(words.every(w=>lt.includes(w)))res.push({id,title:t,date:d,thumb:`https://i.ytimg.com/vi/${id}/mqdefault.jpg`,chTitle:nm,chId:r.id,mine:true})}}
+  return res.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+}
+async function globalSearch(more){
+  const q=sq.trim();if(!q||gBusy)return;
+  if(!key){gErr='YouTube search ke liye Settings mein API key daaliye.';drawSearch();return}
+  gBusy=true;gErr='';if(!more){gRes=null;gNext=null}drawSearch();
+  const p={part:'snippet',type:'video',q,topicId:TOPICS[stopic].id,safeSearch:'strict',regionCode:'IN',relevanceLanguage:'hi',videoEmbeddable:'true',maxResults:25};
+  if(more&&gNext)p.pageToken=gNext;
+  try{
+    const ck=KC+'search?'+new URLSearchParams(p).toString();const c=get(ck,null);const fresh=c&&Date.now()-c.t<24*3600e3;
+    const d=await api('search',p,24*3600e3);if(!fresh)quotaAdd();
+    if(q!==sq.trim()){gBusy=false;return}
+    gNext=d.nextPageToken||null;
+    const bl=new Set(blocked().map(b=>b.id)),mine=new Set(roots.map(r=>r.id));
+    let items=(d.items||[]).filter(i=>i.id&&i.id.videoId&&!bl.has(i.snippet.channelId)).map(i=>({id:i.id.videoId,title:decodeEnt(i.snippet.title),thumb:th(i.snippet.thumbnails),date:i.snippet.publishedAt,chTitle:decodeEnt(i.snippet.channelTitle),chId:i.snippet.channelId,mine:mine.has(i.snippet.channelId)}))
+      .filter(v=>!BAN.test(v.title));
+    await enrich(items);
+    items=items.filter(v=>{const sec=durSec(v.dur);return v.live!=='upcoming'&&(sec===null||sec>180)});
+    const prev=more?(gRes||[]):[];gRes=[...prev,...items.filter(x=>!prev.some(y=>y.id===x.id))];
+  }catch(e){gErr=e.message;gRes=gRes||[]}
+  gBusy=false;drawSearch();
+}
+function sCard(v){
+  vidx[v.id]={id:v.id,title:v.title,thumb:v.thumb,dur:v.dur||'',ch:v.chId,chTitle:v.chTitle};
+  const meta=[v.chTitle,v.views?num(v.views)+' views':'',v.date?ago(v.date):''].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
+  return `<div class="vcw"><button class="vc" data-v="${esc(v.id)}" data-l="" data-t="${esc(v.title)}"><div class="th"><img loading="lazy" alt="" src="${esc(v.thumb)}">${v.dur?`<span class="badge">${esc(v.dur)}</span>`:''}${progBar(v.id)}</div><div class="vt">${esc(v.title)}</div><div class="vm sm">${meta}</div></button>${bmBtn(v.id)}${v.mine?'':`<button class="done hide" data-block="${esc(v.chId)}" data-bn="${esc(v.chTitle)}">Ye channel mat dikhao</button>`}</div>`;
+}
+function renderSearch(){
+  setNav('search');plOpen=null;
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));
+  $('tabs').hidden=true;
+  $('chHead').innerHTML=`<form class="hero" id="sForm" role="search" autocomplete="off">
+   <h2>Aaj kya banana ya seekhna hai?</h2>
+   <div class="sbox"><input id="sIn" type="search" enterkeyhint="search" placeholder="Shahi paneer, surya namaskar…" value="${esc(sq)}" aria-label="Kya dhundhna hai"><button class="pri" type="submit">Dhundhein</button></div>
+   <div class="topics" role="radiogroup" aria-label="Kis cheez mein dhundhein">${Object.entries(TOPICS).map(([k,t])=>`<button type="button" role="radio" data-topic="${k}" aria-checked="${k===stopic}">${t.label}</button>`).join('')}</div>
+   <p class="snote" id="sNote"></p></form>`;
+  const inp=$('sIn');
+  inp.oninput=()=>{sq=inp.value;gRes=null;gErr='';autoTopic();syncTopics();drawSearch()};
+  $('sForm').onsubmit=e=>{e.preventDefault();inp.blur();globalSearch(false)};
+  $('sForm').querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{stopic=b.dataset.topic;topicManual=true;put('swasth.topic',stopic);syncTopics();if(sq.trim())globalSearch(false);else drawSearch()});
+  if(key)buildIndex();
+  drawSearch();
+  if(matchMedia('(min-width:861px)').matches&&!sq)inp.focus();
+}
+function syncTopics(){document.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-checked',b.dataset.topic===stopic))}
+function drawSearch(){
+  if(mode!=='search')return;
+  const n=$('sNote');if(n)n.textContent=key?`YouTube search aaj ${quotaToday()} baar chali. Har search lagbhag 100 units leti hai, ek din mein 10,000 milte hain.`:'Search ke liye Settings mein API key daaliye.';
+  const q=sq.trim();const lbl=TOPICS[stopic].label;
+  if(!q){
+    C().innerHTML=`<section class="shelf"><h3>Kuch idea chahiye?</h3><div class="sugg">${SUGG.map(x=>`<button data-sug="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      <p class="vm" style="margin-top:14px">${esc(idxState==='ready'?idxMsg+'. Type karte hi aapke channels mein dhundhunga.':idxMsg||'Type karte hi aapke channels mein dhundhunga.')}</p></section>`;
+    return;
+  }
+  const loc=localSearch(q);
+  const locHtml=idxState!=='ready'&&!loc.length?`<div class="msg">${esc(idxMsg||'Aapke channels ki videos taiyaar ho rahi hain…')}</div>`:
+    loc.length?`<div class="row">${loc.slice(0,12).map(sCard).join('')}</div>${loc.length>12?`<p class="vm">${loc.length-12} aur mili. Search ko thoda aur specific karke dekhiye.</p>`:''}`:
+    `<p class="vm">Aapke channels mein "${esc(q)}" nahi mila. Neeche YouTube se dhundhiye.</p>`;
+  let gHtml;
+  if(gBusy&&!gRes)gHtml=`<div class="grid" aria-busy="true">${SKC.repeat(4)}</div>`;
+  else if(gErr&&!(gRes&&gRes.length))gHtml=`<div class="msg err">${esc(gErr)}</div>`;
+  else if(gRes===null)gHtml=`<button class="pri wide" id="gGo">YouTube mein "${esc(q)}" dhundhein, sirf ${esc(lbl)}</button>`;
+  else if(!gRes.length)gHtml=`<div class="msg">YouTube pe ${esc(lbl)} mein "${esc(q)}" ka saaf result nahi mila. Upar doosri category chun ke dekhiye.</div>`;
+  else gHtml=`<div class="grid">${gRes.map(sCard).join('')}</div>${gNext&&gRes.length<75?`<button class="more" id="gMore">${gBusy?'Load ho raha hai…':'Aur dikhao'}</button>`:''}`;
+  C().innerHTML=`<section class="shelf"><h3>Aapke channels se</h3>${locHtml}</section><section class="shelf"><h3>Poore YouTube se, sirf ${esc(lbl)}</h3>${gHtml}</section>`;
+  const go=$('gGo');if(go)go.onclick=()=>globalSearch(false);
+  const m=$('gMore');if(m)m.onclick=()=>globalSearch(true);
+}
+$('searchBtn').onclick=()=>{renderSearch();window.scrollTo({top:0,behavior:'smooth'})};
+
+$('homeBtn').onclick=()=>{if(cur)openChannel(cur);else boot()};
+
+/* ---------- render: channel ---------- */
+const TABS=[['home','Home'],['videos','Videos'],['live','Live'],['podcasts','Podcasts'],['playlists','Playlists']];
+function renderHead(){
+  const c=info[cur];
+  if(!c){$('chHead').innerHTML='';return}
+  $('chHead').innerHTML=`${c.banner?`<div class="banner" style="background-image:url('${esc(c.banner)}=w1600-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj')"></div>`:''}
+  <div class="chead"><img alt="" src="${esc(c.avatar)}"><div><h2>${esc(c.title)}</h2><div class="meta">${c.handle?`<span>${esc(c.handle)}</span>`:''}${c.subs!=null?`<span>${esc(num(c.subs))} subscribers</span>`:''}${c.vids?`<span>${esc(num(c.vids))} videos</span>`:''}</div><p id="desc" title="Poora padhne ke liye tap karein">${esc(c.desc)}</p></div></div>`;
+  const d=$('desc');if(d)d.onclick=()=>d.classList.toggle('open');
+  $('tabs').hidden=false;
+  $('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${k===tab}">${n}</button>`).join('');
+}
+const C=()=>$('content');
+const SKC='<div class="skc"><div class="sk skt"></div><div class="sk sk1"></div><div class="sk sk2"></div></div>';
+const loading=()=>C().innerHTML='<div class="grid" aria-busy="true" aria-label="Load ho raha hai">'+SKC.repeat(8)+'</div>';
+const showErr=e=>C().innerHTML=`<div class="msg err">${esc(e.message||e)}</div>`;
+
+async function renderTab(){
+  renderHead();
+  const id=cur;
+  if(plOpen) return renderPlaylist(plOpen);
+  try{
+    if(tab==='home') return await renderHome(id);
+    if(tab==='videos') return await renderUploads('UULF',false);
+    if(tab==='live') return await renderUploads('UULV',false);
+    if(tab==='shorts') return await renderUploads('UUSH',true);
+    if(tab==='playlists') return await renderPlaylists(false);
+    if(tab==='podcasts') return await renderPlaylists(true);
+    if(tab==='posts') C().innerHTML='<div class="msg">YouTube apni official API mein community posts nahi deta, isliye Posts yahan nahi dikh sakte.</div>';
+  }catch(e){if(id===cur)showErr(e)}
+}
+
+async function renderHome(id){
+  loading();
+  const secs=await sections(id);
+  if(id!==cur||tab!=='home') return;
+  const shown=secs.filter(s=>['singlePlaylist','multiplePlaylists','multipleChannels','recentUploads','popularUploads','allPlaylists'].includes(s.snippet.type));
+  if(!shown.length){tab='videos';return renderTab()}
+  const cw=histAll().filter(v=>v.ch===id&&v.len&&v.pos/v.len>0.03&&v.pos/v.len<0.95).slice(0,12);
+  C().innerHTML=(cw.length?`<section class="shelf cont"><h3>Jahan chhoda tha</h3><div class="row">${cw.map(contCard).join('')}</div></section>`:'')+shown.map((s,i)=>`<section class="shelf"><h3 id="sh${i}"><span class="sk skh"></span></h3><div id="sr${i}" class="row" aria-busy="true">${SKC.repeat(4)}</div></section>`).join('');
+  for(const [i,s] of shown.entries()){
+    if(id!==cur||tab!=='home') return;
+    const h=$('sh'+i),r=$('sr'+i);
+    try{
+      const t=s.snippet.type,cd=s.contentDetails||{};
+      if(t==='recentUploads'||t==='popularUploads'){
+        const list='UULF'+id.slice(2);const {items}=await plItems(list);
+        const arr=t==='popularUploads'?[...items].sort((a,b)=>b.views-a.views):items;
+        h.textContent=s.snippet.title||(t==='popularUploads'?'Popular videos':'Videos');
+        r.innerHTML=arr.slice(0,16).map(v=>vCard(v,list)).join('');
+      }else if(t==='singlePlaylist'){
+        const pid=cd.playlists?.[0];const [p]=await playlistsById([pid]);const {items}=await plItems(pid);
+        h.innerHTML=`${esc(s.snippet.title||p?.title||'Playlist')} <button class="vc vm" data-p="${esc(pid)}" style="display:inline;font-size:14px;margin-left:8px">Saari dekhein</button>`;
+        r.innerHTML=items.slice(0,16).map(v=>vCard(v,pid)).join('');
+      }else if(t==='multiplePlaylists'||t==='allPlaylists'){
+        const pls=t==='allPlaylists'?(await channelPlaylists(id)).items:await playlistsById(cd.playlists||[]);
+        h.textContent=s.snippet.title||'Playlists';r.innerHTML=pls.map(pCard).join('');
+      }else if(t==='multipleChannels'){
+        const ids=(cd.channels||[]).filter(okId);await loadChannels(ids);
+        h.textContent=s.snippet.title||'Channels';r.innerHTML=ids.map(x=>info[x]).filter(Boolean).map(cCard).join('');
+      }
+      if(!r.innerHTML.trim()) r.closest('.shelf').remove();
+    }catch(e){h.textContent=s.snippet.title||'';r.innerHTML=`<div class="msg err">${esc(e.message)}</div>`}
+  }
+}
+
+async function renderUploads(prefix,short){
+  const id=cur,list=prefix+id.slice(2),L=lists[list]||(lists[list]={items:[],next:undefined});
+  if(L.next===undefined){loading();try{const d=await plItems(list);L.items=d.items;L.next=d.next}catch(e){L.next=undefined;
+    if(/404|nahi aaya/.test(e.message)){C().innerHTML=`<div class="msg">Is channel pe yahan kuch nahi hai.</div>`;return}throw e}}
+  if(id!==cur) return;
+  let arr=L.items.filter(v=>!filt||v.title.toLowerCase().includes(filt.toLowerCase()));
+  if(sortPop) arr=[...arr].sort((a,b)=>b.views-a.views);
+  C().innerHTML=`<div class="tools"><input id="flt" type="search" placeholder="Is list mein dhundhein…" value="${esc(filt)}" aria-label="Filter videos"><div class="seg" role="group" aria-label="Sort"><button id="sLatest" aria-pressed="${!sortPop}">Latest</button><button id="sPop" aria-pressed="${sortPop}">Popular</button></div><span class="vm">${L.items.length} load hue${L.next?' · aur hain':''}</span></div>
+  ${arr.length?`<div class="grid${short?' sh':''}">${arr.map(v=>vCard(v,short?'':list,short)).join('')}</div>`:'<div class="msg">Kuch nahi mila.</div>'}
+  ${L.next?'<button class="more" id="more">Aur dikhao</button>':''}`;
+  const f=$('flt');f.oninput=()=>{filt=f.value;const pos=f.selectionStart;renderUploads(prefix,short).then(()=>{const g=$('flt');if(g){g.focus();g.setSelectionRange(pos,pos)}})};
+  $('sLatest').onclick=()=>{sortPop=false;renderUploads(prefix,short)};
+  $('sPop').onclick=()=>{sortPop=true;renderUploads(prefix,short)};
+  const m=$('more');if(m)m.onclick=async()=>{m.disabled=true;m.textContent='Load ho raha hai…';try{const d=await plItems(list,L.next);{const seen=new Set(L.items.map(x=>x.id));L.items.push(...d.items.filter(x=>!seen.has(x.id)))}L.next=d.next;renderUploads(prefix,short)}catch(e){m.textContent=e.message}};
+}
+
+async function renderPlaylists(podcasts){
+  const id=cur,k='pl:'+id,L=lists[k]||(lists[k]={items:[],next:undefined});
+  if(L.next===undefined){loading();const d=await channelPlaylists(id);L.items=d.items;L.next=d.next}
+  if(id!==cur) return;
+  const arr=L.items.filter(p=>podcasts?p.podcast:true);
+  C().innerHTML=arr.length?`<div class="grid">${arr.map(pCard).join('')}</div>${L.next?'<button class="more" id="more">Aur playlists</button>':''}`:
+    `<div class="msg">${podcasts?'Is channel pe podcast playlists nahi mili.':'Koi playlist nahi mili.'}</div>`;
+  const m=$('more');if(m)m.onclick=async()=>{m.disabled=true;const d=await channelPlaylists(id,L.next);{const seen=new Set(L.items.map(x=>x.id));L.items.push(...d.items.filter(x=>!seen.has(x.id)))}L.next=d.next;renderPlaylists(podcasts)};
+}
+
+async function renderPlaylist(pid){
+  const L=lists['p:'+pid]||(lists['p:'+pid]={items:[],next:undefined,meta:null});
+  if(L.next===undefined){loading();try{[L.meta]=await playlistsById([pid]);const d=await plItems(pid);L.items=d.items;L.next=d.next}catch(e){return showErr(e)}}
+  if(plOpen!==pid) return;
+  const p=L.meta||{title:'Playlist',thumb:L.items[0]?.thumb,count:L.items.length};
+  C().innerHTML=`<button class="back" id="back">← Wapas</button>
+  <div class="plh"><div class="th"><img alt="" src="${esc(p.thumb)}"></div><div><h3>${esc(p.title)}</h3><div class="vm">${esc(p.count)} videos</div>
+  ${L.items[0]?`<button class="pri" id="playAll" style="margin-top:8px">▶ Sab chalao</button>`:''}</div></div>
+  <div class="grid">${L.items.map(v=>vCard(v,pid)).join('')}</div>${L.next?'<button class="more" id="more">Aur dikhao</button>':''}`;
+  $('back').onclick=()=>{plOpen=null;renderTab()};
+  const pa=$('playAll');if(pa)pa.onclick=()=>play(L.items[0].id,pid,p.title);
+  const m=$('more');if(m)m.onclick=async()=>{m.disabled=true;const d=await plItems(pid,L.next);{const seen=new Set(L.items.map(x=>x.id));L.items.push(...d.items.filter(x=>!seen.has(x.id)))}L.next=d.next;renderPlaylist(pid)};
+}
+
+/* ---------- events ---------- */
+$('content').addEventListener('click',e=>{
+  const bm=e.target.closest('[data-bm]');if(bm){toggleLater(bm.dataset.bm);return}
+  const dn=e.target.closest('[data-done]');if(dn){toggleLater(dn.dataset.done);return}
+  const bk=e.target.closest('[data-block]');if(bk){const a=blocked();if(!a.some(x=>x.id===bk.dataset.block))a.push({id:bk.dataset.block,name:bk.dataset.bn});put(KB,a);gRes=(gRes||[]).filter(v=>v.chId!==bk.dataset.block);toast(bk.dataset.bn+' ab search mein nahi dikhega');drawSearch();return}
+  const sg=e.target.closest('[data-sug]');if(sg){sq=sg.dataset.sug;topicManual=false;autoTopic();renderSearch();globalSearch(false);return}
+  const hr=e.target.closest('[data-hrm]');if(hr){histMem=histAll().filter(x=>x.id!==hr.dataset.hrm);put(KH,histMem);drawHist();$('chHead').querySelector('.vm').textContent=histMem.length+' videos · sirf is phone/browser mein save';return}
+  const v=e.target.closest('[data-v]');if(v){
+    if(v.dataset.later){const a=later(),i=a.findIndex(x=>x.id===v.dataset.v);play(v.dataset.v,'',v.dataset.t,a.slice(i+1,i+50).map(x=>x.id));return}
+    play(v.dataset.v,v.dataset.l,v.dataset.t);return}
+  const p=e.target.closest('[data-p]');if(p){plOpen=p.dataset.p;renderTab();window.scrollTo({top:$('main').offsetTop,behavior:'smooth'});return}
+  const c=e.target.closest('[data-c]');if(c){openChannel(c.dataset.c)}
+});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;plOpen=null;setNav('ch');filt='';sortPop=false;renderTab()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b&&b.dataset.id){openChannel(b.dataset.id);b.classList.remove('lit');void b.offsetWidth;b.classList.add('lit')}});
+function openChannel(id){
+  if(key&&!allIds().includes(id)) return;
+  cur=id;put(KL,cur);tab='home';plOpen=null;filt='';sortPop=false;setNav('ch');
+  renderChips();
+  if(!key){$('chHead').innerHTML='';$('content').innerHTML='';$('tabs').hidden=true;simplePlayer();return}
+  window.scrollTo({top:0,behavior:'smooth'});
+  renderTab();
+}
+
+/* ---------- boot ---------- */
+async function boot(){
+  $('keyNote').hidden=!!key;
+  if(!roots.length){cur=null;renderChips();$('chHead').innerHTML='';$('tabs').hidden=true;$('content').innerHTML='<div class="msg">Koi channel nahi hai. "Channels" se add karein.</div>';$('player').hidden=true;return}
+  if(!key){if(!roots.some(r=>r.id===cur))cur=roots[0].id;renderChips();$('tabs').hidden=true;$('chHead').innerHTML='';$('content').innerHTML='';simplePlayer();return}
+  $('player').hidden=true;$('stage').innerHTML='';
+  if(!allIds().includes(cur)) cur=roots[0].id;
+  renderChips();loading();
+  try{
+    await loadChannels(roots.map(r=>r.id));
+    await discoverLinked();
+    await loadChannels(allIds());
+    if(!allIds().includes(cur)) cur=roots[0].id;
+    renderChips();renderTab();
+  }catch(e){showErr(e)}
+}
+
+/* ---------- mindful lock + manage ---------- */
+let timer;
+function openLock(){
+  $('phrase').textContent=PHRASE;$('phraseIn').value='';$('lockErr').textContent='';
+  const ok=$('lockOk');ok.disabled=true;let n=10;ok.textContent=`Wait ${n}s`;clearInterval(timer);
+  timer=setInterval(()=>{n--;if(n<=0){clearInterval(timer);ok.disabled=false;ok.textContent='Open'}else ok.textContent=`Wait ${n}s`},1000);
+  $('lockDlg').showModal();$('phraseIn').focus();
+}
+const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+$('lockOk').onclick=()=>{if(norm($('phraseIn').value)!==norm(PHRASE)){$('lockErr').textContent='Line exactly waisi hi type karein.';return}$('lockDlg').close();openManage()};
+$('phraseIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('lockOk').disabled)$('lockOk').click()});
+$('lockCancel').onclick=()=>{clearInterval(timer);$('lockDlg').close()};
+$('manageBtn').onclick=()=>roots.length?openLock():openManage();
+function renderList(){
+  $('mgList').innerHTML=roots.length?roots.map((c,i)=>`<li><span>${esc(info[c.id]?.title||c.name)}<small>${esc(c.id)}${linked[c.id]?.length?' · +'+linked[c.id].length+' linked':''}</small></span><button type="button" data-rm="${i}">Remove</button></li>`).join(''):'<li><span>Abhi koi channel nahi hai.</span></li>';
+  $('io').value=JSON.stringify(roots);
+}
+function openManage(){renderList();$('addErr').textContent='';$('ioErr').textContent='';$('mgDlg').showModal()}
+function saveRoots(){put(K,roots)}
+$('mgList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const [g]=roots.splice(+b.dataset.rm,1);if(g)delete linked[g.id];put(KLINK,linked);saveRoots();renderList()});
+$('addForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('nm').value.trim(),m=$('cid').value.trim().match(/UC[\w-]{22}/);
+  if(!m){$('addErr').textContent=$('cid').value.includes('@')?'"@handle" nahi chalega — "Copy channel ID" wali UC… ID chahiye.':'Valid channel ID nahi mili.';return}
+  if(roots.some(c=>c.id===m[0])){$('addErr').textContent='Yeh channel pehle se list mein hai.';return}
+  roots.push({name:name||'Channel',id:m[0]});saveRoots();cur=m[0];put(KL,cur);
+  $('nm').value='';$('cid').value='';renderList();
+});
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('io').value);$('ioErr').textContent='Copied.'}catch(e){$('io').select();$('ioErr').textContent='Select ho gaya — ab copy kar lijiye.'}};
+$('impBtn').onclick=()=>{try{const a=JSON.parse($('io').value);const ok=Array.isArray(a)?a.filter(c=>c&&typeof c.name==='string'&&okId(c.id)):[];if(!ok.length)throw 0;roots=ok;saveRoots();renderList();$('ioErr').textContent=ok.length+' channels import ho gaye.'}catch(e){$('ioErr').textContent='Yeh text sahi format mein nahi hai.'}};
+$('mgClose').onclick=()=>{$('mgDlg').close();boot()};
+
+/* ---------- settings ---------- */
+function renderBlocked(){const a=blocked();$('blkN').textContent=a.length?'('+a.length+')':'';
+  $('blkList').innerHTML=a.length?a.map((b,i)=>`<li><span>${esc(b.name||b.id)}</span><button type="button" data-unb="${i}">Wapas dikhao</button></li>`).join(''):'<li><span>Koi channel chhupaya nahi hai. Search mein "Ye channel mat dikhao" dabane se yahan aata hai.</span></li>'}
+$('blkList').addEventListener('click',e=>{const b=e.target.closest('[data-unb]');if(!b)return;const a=blocked();a.splice(+b.dataset.unb,1);put(KB,a);renderBlocked();gRes=null})
+const openSet=()=>{$('keyIn').value=key;$('keyErr').textContent='';renderBlocked();$('setDlg').showModal()};
+$('keyShow').onclick=()=>{const k=$('keyIn'),sh=k.type==='password';k.type=sh?'text':'password';$('keyShow').textContent=sh?'Chhupao':'Dikhao'};
+$('setBtn').onclick=openSet;$('keyNoteBtn').onclick=openSet;
+$('setClose').onclick=()=>$('setDlg').close();
+$('keyClear').onclick=()=>{key='';put(KK,'');$('setDlg').close();boot()};
+$('keySave').onclick=async()=>{
+  const k=$('keyIn').value.trim();if(!/^[\w-]{30,60}$/.test(k)){$('keyErr').textContent='Ye API key jaisi nahi lag rahi.';return}
+  const old=key;key=k;$('keyErr').textContent='Check kar raha hoon…';
+  try{await api('channels',{part:'id',id:roots[0]?.id||DEFAULTS[0].id},0);put(KK,key);$('setDlg').close();boot()}
+  catch(e){key=old;$('keyErr').textContent=e.message}
+};
+
+{const h=new Date().getHours();$('greet').textContent=h<5?'Shubh ratri':h<12?'Shubh prabhat':h<17?'Shubh dopahar':h<21?'Shubh sandhya':'Shubh ratri'}
+syncLaterUI();
+boot();
+}
+</script>
+</body>
+</html>
