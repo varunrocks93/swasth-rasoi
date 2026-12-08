@@ -426,6 +426,28 @@ dialog input:focus,dialog textarea:focus{outline:none;border-color:var(--acc);bo
 @media(max-width:860px){.nav button[aria-current=page] svg{background:var(--acc-soft);color:var(--leaf)}}
 @media(min-width:861px){.nav button[aria-current=page]{background:var(--leaf);color:var(--on-leaf)}}
 </style>
+<style>
+/* ---------- device fit: notches, tablets, landscape phones ---------- */
+header.top{padding-top:calc(14px + env(safe-area-inset-top))}
+.wrap{padding-left:max(3vw,12px,env(safe-area-inset-left));padding-right:max(3vw,12px,env(safe-area-inset-right))}
+.player{padding-top:env(safe-area-inset-top)}
+@media(min-width:601px) and (max-width:1023px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px 14px}.grid.sh{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media(max-width:380px){.chips{gap:8px}.chip{width:66px}.chip .ring{width:54px;height:54px}.chip .ring img{width:48px;height:48px}.chip .nm{font-size:12px;max-width:66px}}
+@media(max-height:500px) and (orientation:landscape) and (max-width:860px){
+  body{padding-bottom:calc(52px + env(safe-area-inset-bottom))}
+  .nav{padding-top:2px;padding-bottom:calc(2px + env(safe-area-inset-bottom))}
+  .nav button{min-height:46px;flex-direction:row;gap:6px;font-size:13px}
+  .nav button svg{padding:3px 8px}
+  #laterN:not(:empty){position:static;margin-left:2px}
+  .toast{bottom:calc(64px + env(safe-area-inset-bottom))}
+}
+dialog{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+@media(max-height:500px){.dl{padding:14px 18px}.dl h2{font-size:20px}.list li{padding:4px 0}}
+@media(max-height:500px) and (orientation:landscape) and (max-width:1023px){
+  .player{position:relative;margin:0;box-shadow:none;background:var(--bg)}
+  .stage{max-height:calc(100vh - 110px);border-radius:12px}
+}
+</style>
 <script>
 {
 const KW='swasth.later',K='swasth.channels',KL='swasth.last',KK='swasth.key',KLINK='swasth.linked',KC='swasth.cache.';
@@ -567,6 +589,11 @@ function loadYT(){
   }).catch(e=>{ytReady=null;throw e});
   return ytReady;
 }
+function bringPlayer(){
+  const pl=$('player');
+  if(matchMedia('(min-width:1024px)').matches){if(!pl.classList.contains('mini'))window.scrollTo({top:Math.max(0,pl.getBoundingClientRect().top+scrollY-12),behavior:'smooth'});return}
+  requestAnimationFrame(()=>{const t=pl.getBoundingClientRect().top;if(Math.abs(t)>1)window.scrollTo({top:Math.max(0,scrollY+t),behavior:'smooth'})});
+}
 function killPlayer(){try{ytp&&ytp.destroy&&ytp.destroy()}catch(e){}ytp=null;$('stage').innerHTML=''}
 async function play(id,list,title,next){
   curVid=id;
@@ -576,7 +603,7 @@ async function play(id,list,title,next){
   syncLaterUI();
   $('pTitle').textContent=title||'';
   $('player').hidden=false;
-  window.scrollTo({top:0,behavior:'smooth'});
+  bringPlayer();
   killPlayer();
   try{
     await loadYT();
